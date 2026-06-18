@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+<div class="container mt-5">
+    <div class="card mx-auto shadow" style="max-width:400px">
+        <div class="card-body">
+
+            <h3 class="text-center mb-4">Login</h3>
+            <form asp-action="Login" method="post">
+                <div class="mb-3">
+                    <label>نام کاربری :</label>
+                    <input type="text" name="Username" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>رمز عبور :</label>
+                    <input type="text" name="Password" class="form-control" />
+                </div>
+
+               <div>
+                   <label>نوع کاربر</label>
+                    <select name="UserType">
+                        <option value="Trainer">مربی</option>
+                        <option value="User">کاربر</option>
+                        <option value="Athlete">ورزشکار</option>
+                    </select>
+               </div>
+
+                <button type="submit" class="btn btn-primary w-100">ورود</button>
+            </form>
+            <hr />
+        </div>
+    </div>
+</<div>
+</div>

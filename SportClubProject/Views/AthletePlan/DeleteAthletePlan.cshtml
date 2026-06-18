@@ -1,0 +1,10 @@
+﻿@model SportClubProject.Application.DTOs.AthletePlanDto.AthletePlanResponseDto;
+
+<form asp-action="DeleteAthletePlan" asp-route-Id="@Model.Id" asp-route-PhoneNumber="@Model.AthletePlanDate">
+
+    <p> آیا نسبت به حذف برنامه تمرینی @Model.AthletePlanDate اطمینان دارید ؟</p>
+
+    <input type="submit" value="حذف" />
+    <a asp-action="ListAthletePlan">انصراف</a>
+
+</form>

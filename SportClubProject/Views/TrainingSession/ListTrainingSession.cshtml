@@ -1,0 +1,35 @@
+﻿@model PagingResponseDto<TrainingSessionResponseDto>
+<div>
+    <a asp-action="CreateTrainingSession">ایجاد کلاس جدید</a>
+</div>
+
+<table style="border:solid 1px;">
+    <thead>
+        <tr>
+            <td>عنوان</td>
+            <td>ظرفیت</td>
+            <td>شروع کلاس</td>
+            <td>پایان کلاس</td>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var trainingSession in Model.Data!)
+        {
+            <tr>
+                <td>@trainingSession.Title</td>
+                <td>@trainingSession.Capacity</td>
+                <td>@trainingSession.StartTime</td>
+                <td>@trainingSession.EndTime</td>
+
+                <td style="border-left:dotted 1px;">
+                    <a asp-action="UpdateTrainingSession" asp-route-Id="@trainingSession.Id">بروزرسانی</a>
+                </td>
+                <td style="border-left:dotted 1px;">
+                    <a asp-action="DeleteTrainingSession" asp-route-Id="@trainingSession.Id">حذف</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

@@ -1,0 +1,10 @@
+﻿@model SportClubProject.Application.DTOs.BookingDto.BookingResponseDto;
+
+<form asp-action="DeleteBooking" asp-route-Id="@Model.Id" asp-route-PhoneNumber="@Model.BookingDate">
+
+    <p> آیا نسبت به حذف رزرو @Model.BookingDate اطمینان دارید ؟</p>
+
+    <input type="submit" value="حذف" />
+    <a asp-action="ListBooking">انصراف</a>
+
+</form>

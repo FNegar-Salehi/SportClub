@@ -1,0 +1,52 @@
+﻿@model SportClubProject.Application.DTOs.AthleteDto.CreateAthleteRequestDto;
+
+    <div>
+        <h3>
+            ثبت نام ورزشکار
+        </h3>
+    </div>
+    <form asp-action="CreateAthlete" asp-controller="Athlete" method="post">
+
+    <div>
+        <label asp-for="UserName"></label>
+        <input asp-for="UserName" />
+    </div>
+    <div>
+        <label asp-for="Password"></label>
+        <input asp-for="Password" />
+    </div>
+
+    <div>
+        <label asp-for="FirstName"></label>
+        <input asp-for="FirstName" />
+    </div>
+
+    <div>
+        <label asp-for="LastName"></label>
+        <input asp-for="LastName"/>
+    </div>
+
+    <div>
+        <label asp-for="PhoneNumber"></label>
+        <input asp-for="PhoneNumber"/>
+    </div>
+
+    <div>
+           
+  @*       <input type="text" asp-for="Gender"/> *@
+        @Html.LabelFor(m => m.Gender)
+        @Html.DropDownListFor(m => m.Gender,
+        new List<SelectListItem>
+        {
+            new SelectListItem{ Text = "مرد", Value ="2"},
+                new SelectListItem{ Text = "زن", Value ="1"}
+        },
+        "انتخاب کنید",
+        new {@class = "form-control"})
+    </div>
+
+    <div>
+        <input type="submit" value="ورزشکار جدید"/>
+        <a asp-action="ListAthlete">انصراف</a>
+    </div>
+</form>

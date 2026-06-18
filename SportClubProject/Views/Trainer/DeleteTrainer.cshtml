@@ -1,0 +1,10 @@
+﻿@model SportClubProject.Application.DTOs.TrainerDto.TrainerResponseDto;
+
+<form asp-action="DeleteTrainer" asp-route-Id="@Model.Id" asp-route-PhoneNumber="@Model.PhoneNumber">
+
+    <p>آیا نسبت به حذف @Model.FirstName @Model.LastName با شماره تلفن @Model.PhoneNumber اطمینان دارید ؟</p>
+
+    <input type="submit" value="حذف" />
+    <a asp-action="ListTrainer">انصراف</a>
+
+</form>

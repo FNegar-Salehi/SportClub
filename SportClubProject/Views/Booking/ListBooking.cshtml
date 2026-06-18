@@ -1,0 +1,33 @@
+﻿@model PagingResponseDto<BookingResponseDto>
+<div>
+    <a asp-action="CreateBooking">ایجاد رزرو جدید</a>
+</div>
+
+<table style="border:solid 1px;">
+    <thead>
+        <tr>
+            <td>تاریخ و زمان رزرو</td>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var booking in Model.Data!)
+        {
+            <tr>
+                <td>@booking.BookingDate</td>
+
+                <td style="border-left:dotted 1px;">
+                    <a asp-action="UpdateBooking" asp-route-Id="@booking.Id">بروزرسانی</a>
+                </td>
+                <td style="border-left:dotted 1px;">
+                    <a asp-action="DeleteBooking" asp-route-Id="@booking.Id">حذف</a>
+                </td>
+            </tr>
+        }
+        @for (int i = 1; i <= Model.PageCount; i++)
+        {
+            <a href="">@i</a>
+        }
+    </tbody>
+
+</table>

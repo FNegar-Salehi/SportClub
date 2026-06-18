@@ -1,0 +1,84 @@
+﻿@model SportClubProject.Application.DTOs.UserDto.UserResponseDto;
+<form asp-action="UpdateUser">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label>نام کاربری</label>
+        <input asp-for="UserName" />
+    </div>
+
+    <div>
+        <label>رمز عبور</label>
+        <input asp-for="Password" />
+    </div>
+
+
+    <div>
+        <label>نام</label>
+        <input asp-for="FirstName" />
+    </div>
+
+    <div>
+        <label>نام خانوادگی</label>
+        <input asp-for="LastName" />
+    </div>
+
+    <div>
+        <label>شماره تلفن</label>
+        <input asp-for="PhoneNumber" />
+    </div>
+
+    <div>
+        <label>شعبه</label>
+        <select name="BranchId">
+            @foreach (BranchResponseDto br in ViewBag.BranchList)
+            {
+                <option value="@br.Id" selected="@(Model.BranchId==br.Id ? true : false )">@br.Name</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label>جنسیت</label>
+        <select name="Gender" id="Gender">
+            @{
+                foreach (string strGender in new[] { Gender.Female.ToString(), Gender.Male.ToString() })
+                {
+                    if(Model.Gender==strGender)
+                    {
+                        <option value="@strGender" selected>@(strGender == Gender.Female.ToString()?"مونث":"مذکر")</option>
+                    }
+                    else
+                    {
+                        <option value="@strGender">@(strGender == Gender.Female.ToString() ? "مونث" : "مذکر")</option>
+                    }
+                }
+            }
+        </select>
+    </div>
+
+    <div>
+        <label>نقش کاربر</label>
+        <select name="Role" id="Role">
+            @{
+                foreach (string strRole in new[] { "Admin", "User" })
+                    if (Model.Role == strRole)
+                    {
+                        <option value="@strRole" selected>@strRole</option>
+                    }
+                    else
+                    {
+                        <option value="@strRole">@strRole</option>
+                    }
+                        
+            }
+        </select>
+    </div>
+
+    <div>
+        <input type="submit" value="ویرایش" />
+        <a asp-action="ListUser">انصراف</a>
+    </div>
+
+</form>

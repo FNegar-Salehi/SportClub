@@ -1,0 +1,56 @@
+﻿@model SportClubProject.Application.DTOs.TrainerDto.TrainerResponseDto;
+
+<form asp-action="UpdateTrainer">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label>نام کاربری</label>
+        <input asp-for="UserName" />
+    </div>
+
+    <div>
+        <label>رمز عبور</label>
+        <input asp-for="Password" />
+    </div>
+
+
+    <div>
+        <label>نام</label>
+        <input asp-for="FirstName" />
+    </div>
+
+    <div>
+        <label>نام خانوادگی</label>
+        <input asp-for="LastName" />
+    </div>
+
+    <div>
+        <label>شماره تلفن</label>
+        <input asp-for="PhoneNumber" />
+    </div>
+
+    <div>
+
+        @Html.LabelFor(s => s.Speciality)
+        @Html.DropDownListFor(s => s.Speciality,
+        new List<SelectListItem>
+                {
+                new SelectListItem{ Text = "فیتنس", Value ="1"},
+                new SelectListItem{ Text = "بدنسازی", Value ="2"},
+                new SelectListItem{ Text = "هوازی", Value ="3"},
+                new SelectListItem{ Text = "کششی و پیلاتس", Value ="4"},
+                new SelectListItem{ Text = "رزمی", Value ="5"},
+                new SelectListItem{ Text = "انعطاف و اصطلاحی", Value ="6"},
+                new SelectListItem{ Text = "چربی سوزی", Value ="7"}
+                },
+                "انتخاب کنید",
+                new { @class = "form-control" })
+    </div>
+
+    <div>
+        <input type="submit" value="ویرایش" />
+        <a asp-action="ListTrainer">انصراف</a>
+    </div>
+
+</form>

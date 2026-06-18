@@ -1,0 +1,27 @@
+﻿@model SportClubProject.Application.DTOs.BranchDto.BranchResponseDto;
+
+<form asp-action="UpdateBranch">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label>نام</label>
+        <input asp-for="Name" />
+    </div>
+
+    <div>
+        <label>شماره تلفن</label>
+        <input asp-for="Phone" />
+    </div>
+
+    <div>
+        <label>آدرس</label>
+        <input asp-for="Address" />
+    </div>
+
+    <div>
+        <input type="submit" value="ویرایش" />
+        <a asp-action="ListBranch">انصراف</a>
+    </div>
+
+</form>

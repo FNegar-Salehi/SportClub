@@ -1,0 +1,45 @@
+﻿@model PagingResponseDto<UserResponseDto>
+
+
+
+<div>
+    <a asp-action="CreateUser">ایجاد کاربر جدید</a>
+</div>
+
+<table style="border:solid 1px;">
+    <thead>
+        <tr>
+            <td>نام کاربری</td>
+            <td>رمز عبور</td>
+            <td>نام</td>
+            <td>نام خانوادگی</td>
+            <td>شماره تلفن</td>
+            <td>شعبه</td>
+            <td>جنسیت</td>
+            <td>نقش</td>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var user in Model.Data!)
+        {
+            <tr>
+                <td>@user.UserName</td>
+                <td>@user.Password</td>
+                <td>@user.FirstName</td>
+                <td>@user.LastName</td>
+                <td>@user.PhoneNumber</td>
+                <td>@user.Branch.Name</td>
+                <td>@(user.Gender==Gender.Male.ToString()?"مذکر":"مونث")</td>
+                <td>@user.Role</td>
+                <td style="border-left:dotted 1px;">
+                    <a asp-action="UpdateUser" asp-route-Id="@user.Id">بروزرسانی</a>
+                </td>
+                <td style="border-left:dotted 1px;">
+                    <a asp-action="DeleteUser" asp-route-Id="@user.Id">حذف</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

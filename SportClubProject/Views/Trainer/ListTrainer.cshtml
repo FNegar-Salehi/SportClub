@@ -1,0 +1,46 @@
+﻿@model PagingResponseDto<TrainerResponseDto>
+
+<div>
+    <a asp-action="CreateTrainer">ایجاد مربی جدید</a>
+</div>
+
+<table style="border:solid 1px;">
+    <thead>
+        <tr>
+            <td>نام کاربری</td>
+            <td>رمز عبور</td>
+            <td>نام</td>
+            <td>نام خانوادگی</td>
+            <td>شماره تلفن</td>
+            <td>تخصص</td>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var trainer in Model.Data!)
+        {
+            <tr>
+                <td>@trainer.UserName</td>
+                <td>@trainer.Password</td>
+                <td>@trainer.FirstName</td>
+                <td>@trainer.LastName</td>
+                <td>@trainer.PhoneNumber</td>
+                <td>@trainer.Speciality</td>
+
+                <td style="border-left:dotted 1px;">
+                    <a asp-action="UpdateTrainer" asp-route-Id="@trainer.Id">بروزرسانی</a>
+                </td>
+                <td style="border-left:dotted 1px;">
+                    <a asp-action="DeleteTrainer" asp-route-Id="@trainer.Id">حذف</a>
+                </td>
+            </tr>
+        }
+        <tr>
+            @for (int i = 1; i <= Model.PageCount; i++)
+            {
+                <a href="">@i</a>
+            }
+        </tr>
+    </tbody>
+
+</table>

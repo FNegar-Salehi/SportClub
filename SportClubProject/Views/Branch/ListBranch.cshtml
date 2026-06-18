@@ -1,0 +1,34 @@
+﻿@model PagingResponseDto<BranchResponseDto>
+
+<div>
+    <a asp-action="CreateBranch">ایجاد شعبه جدید</a>
+</div>
+
+<table style="border:solid 1px;">
+    <thead>
+        <tr>
+            <td>نام شعبه</td>
+            <td>شماره تلفن</td>
+            <td>آدرس</td>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var branch in Model.Data!)
+        {
+            <tr>
+                <td>@branch.Name</td>
+                <td>@branch.Phone</td>
+                <td>@branch.Address</td>
+
+                <td style="border-left:dotted 1px;">
+                    <a asp-action="UpdateBranch" asp-route-Id="@branch.Id">بروزرسانی</a>
+                </td>
+                <td style="border-left:dotted 1px;">
+                    <a asp-action="DeleteBranch" asp-route-Id="@branch.Id">حذف</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

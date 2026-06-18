@@ -1,0 +1,33 @@
+﻿@model PagingResponseDto<TrainingPlanResponseDto>
+<div>
+    <a asp-action="CreateTrainingPlan">ایجاد برنامه تمرینی جدید</a>
+</div>
+
+<table style="border:solid 1px;">
+    <thead>
+        <tr>
+            <td>عنوان</td>
+            <td>سطح</td>
+            <td>توضیحات</td>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var trainingPlan in Model.Data!)
+        {
+            <tr>
+                <td>@trainingPlan.Title</td>
+                <td>@trainingPlan.Level</td>
+                <td>@trainingPlan.Description</td>
+
+                <td style="border-left:dotted 1px;">
+                    <a asp-action="UpdateTrainingPlan" asp-route-Id="@trainingPlan.Id">بروزرسانی</a>
+                </td>
+                <td style="border-left:dotted 1px;">
+                    <a asp-action="DeleteTrainingPlan" asp-route-Id="@trainingPlan.Id">حذف</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

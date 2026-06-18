@@ -1,0 +1,48 @@
+﻿@model PagingResponseDto<AthleteResponseDto>
+
+<div>
+    <a asp-action="CreateAthlete">ایجاد ورزشکار جدید</a>
+</div>
+
+<table style="border:solid 1px;">
+    <thead>
+        <tr>
+            <td>نام کاربری</td>
+            <td>رمز عبور</td>
+            <td>نام</td>
+            <td>نام خانوادگی</td>
+            <td>شماره تلفن</td>
+            <td>جنسیت</td>
+            <td>ـاریخ عضویت</td>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var athlete in Model.Data!)
+        {
+            <tr>
+                <td>@athlete.UserName</td>
+                <td>@athlete.Password</td>
+                <td>@athlete.FirstName</td>
+                <td>@athlete.LastName</td>
+                <td>@athlete.PhoneNumber</td>
+                <td>@athlete.Gender</td>
+                <td>@athlete.RegisterDate</td>
+
+                <td style="border-left:dotted 1px;">
+                    <a asp-action="UpdateAthlete" asp-route-Id="@athlete.Id">بروزرسانی</a>
+                </td>
+                <td style="border-left:dotted 1px;">
+                    <a asp-action="DeleteAthlete" asp-route-Id="@athlete.Id">حذف</a>
+                </td>
+            </tr>
+        }
+        <tr>
+            @for (int i = 1; i <= Model.PageCount; i++)
+            {
+                <a href="~/Athlete/ListAthlete?PageIndex=@i&PageSize=@Model.PageSize">@i</a>
+            }
+        </tr>
+    </tbody>
+    
+</table>

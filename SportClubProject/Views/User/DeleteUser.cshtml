@@ -1,0 +1,10 @@
+﻿@model SportClubProject.Application.DTOs.UserDto.UserResponseDto;
+
+<form asp-action="DeleteUser" asp-route-Id="@Model.Id" asp-route-PhoneNumber="@Model.PhoneNumber">
+
+    <p>آیا نسبت به حذف @Model.FirstName @Model.LastName با شماره تلفن @Model.PhoneNumber اطمینان دارید ؟</p>
+
+    <input type="submit" value="حذف" />
+    <a asp-action="ListUser">انصراف</a>
+
+</form>

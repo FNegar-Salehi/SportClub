@@ -1,0 +1,69 @@
+﻿
+@model SportClubProject.Application.DTOs.UserDto.CreateUserRequestDto;
+
+<div>
+    <h3>
+        ثبت کاربر
+    </h3>
+</div>
+<form asp-action="RegisterUser" asp-controller="User" method="post">
+
+    <div>
+        <label>نام کاربری</label>
+        <input asp-for="UserName" />
+    </div>
+
+    <div>
+        <label>رمز عبور</label>
+        <input asp-for="Password" />
+    </div>
+
+    <div>
+        <label>نام</label>
+        <input asp-for="FirstName" />
+    </div>
+
+    <div>
+        <label>نام خانوادگی</label>
+        <input asp-for="LastName" />
+    </div>
+
+    <div>
+        <label>شماره تلفن</label>
+        <input asp-for="PhoneNumber" />
+    </div>
+
+
+    @* <div>
+        <label>نقش کاربر</label>
+        <select name="Role" id="Role">
+            <option selected>یک نقش اضافه شود</option>
+            <option value="Admin">Admin</option>
+            <option value="User">User</option>
+        </select>
+    </div> *@
+
+    <div>
+        <label>شعبه</label>
+        <select name="BranchId">
+            @foreach (BranchResponseDto br in ViewBag.BranchList)
+            {
+                <option  value="@br.Id">@br.Name</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label>جنسیت</label>
+        <select name="Gender" id="Gender">
+            <option value="@Gender.Female">مونث</option>
+            <option value="@Gender.Male">مذکر</option>
+        </select>
+    </div>
+
+
+    <div>
+        <input type="submit" value="کاربر جدید" />
+        <a asp-action="ListUser">انصراف</a>
+    </div>
+</form>

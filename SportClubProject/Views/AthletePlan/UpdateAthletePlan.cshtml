@@ -1,0 +1,17 @@
+﻿@model SportClubProject.Application.DTOs.AthletePlanDto.AthletePlanResponseDto;
+
+<form asp-action="UpdateAthletePlan">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label>تاریخ و زمان ایجاد</label>
+       @*  <input asp-for="AthletePlanDate" /> *@
+    </div>
+
+    <div>
+        <input type="submit" value="ویرایش" />
+        <a asp-action="ListAthletePlan">انصراف</a>
+    </div>
+
+</form>

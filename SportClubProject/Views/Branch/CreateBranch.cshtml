@@ -1,0 +1,25 @@
+﻿@model SportClubProject.Application.DTOs.BranchDto.CreateBranchRequestDto;
+
+<form asp-action="CreateBranch">
+
+    <div>
+        <label>نام شعبه</label>
+        <input asp-for="Name" />
+    </div>
+
+    <div>
+        <label>شماره تلفن</label>
+        <input asp-for="Phone" />
+    </div>
+
+    <div>
+        <label>آدرس</label>
+        <input asp-for="Address" />
+    </div>
+
+
+    <div>
+        <input type="submit" value="شعبه جدید" />
+        <a asp-action="ListBranch">انصراف</a>
+    </div>
+</form>

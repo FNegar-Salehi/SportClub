@@ -1,0 +1,10 @@
+﻿@model SportClubProject.Application.DTOs.BranchDto.BranchResponseDto;
+
+<form asp-action="DeleteBranch" asp-route-Id="@Model.Id" asp-route-Address="@Model.Address">
+
+    <p>آیا نسبت به حذف شعبه @Model.Name با آدرس @Model.Address اطمینان دارید ؟</p>
+
+    <input type="submit" value="حذف" />
+    <a asp-action="ListBranch">انصراف</a>
+
+</form>

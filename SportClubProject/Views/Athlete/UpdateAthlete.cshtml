@@ -1,0 +1,43 @@
+﻿@model SportClubProject.Application.DTOs.AthleteDto.AthleteResponseDto;
+
+<form asp-action="UpdateAthlete">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label>نام کاربری</label>
+        <input asp-for="UserName" />
+    </div>
+
+    <div>
+        <label>رمز عبور</label>
+        <input asp-for="Password" />
+    </div>
+
+   
+    <div>
+        <label>نام</label>
+        <input asp-for="FirstName" />
+    </div>
+
+    <div>
+        <label>نام خانوادگی</label>
+        <input asp-for="LastName" />
+    </div>
+
+    <div>
+        <label>شماره تلفن</label>
+        <input asp-for="PhoneNumber" />
+    </div>
+
+    <div>
+        <label>جنسیت</label>
+        <input asp-for="Gender" />
+    </div>
+
+    <div>
+        <input type="submit" value="ویرایش" />
+        <a asp-action="ListAthlete">انصراف</a>
+    </div>
+
+</form>

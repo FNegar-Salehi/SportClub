@@ -1,0 +1,17 @@
+﻿@model SportClubProject.Application.DTOs.BookingDto.BookingResponseDto;
+
+<form asp-action="UpdateBooking">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label>تاریخ و زمان رزرو</label>
+        <input asp-for="BookingDate" />
+    </div>
+
+    <div>
+        <input type="submit" value="ویرایش" />
+        <a asp-action="ListBooking">انصراف</a>
+    </div>
+
+</form>

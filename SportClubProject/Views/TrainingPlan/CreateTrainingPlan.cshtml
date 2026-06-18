@@ -1,0 +1,43 @@
+﻿@model SportClubProject.Application.DTOs.TrainingPlanDto.CreateTrainingPlanRequestDto;
+
+<div>
+    <h3>
+        برنامه تمرینی
+    </h3>
+</div>
+<form asp-action="CreateTrainingPlan" asp-controller="TrainingPlan" method="post">
+
+    <div>
+        @Html.LabelFor(tp => tp.Title)
+        @Html.DropDownListFor(tp => tp.Title,
+        new List<SelectListItem>
+                {
+                new SelectListItem{ Text = "فیتنس", Value ="1"},
+                new SelectListItem{ Text = "بدنسازی", Value ="2"},
+                new SelectListItem{ Text = "یوگا", Value ="3"},
+                new SelectListItem{ Text = "کاراته", Value ="4"},
+                new SelectListItem{ Text = "تکواندو", Value ="5"},
+                new SelectListItem{ Text = "کنگ فو", Value ="6"},
+                new SelectListItem{ Text = "بوکس", Value ="7"},
+                new SelectListItem{ Text = "انعطاف و اصطلاحی", Value ="8"},
+                new SelectListItem{ Text = "کششی و پیلاتس", Value ="9"},
+                new SelectListItem{ Text = "ایروبیک", Value ="10"}
+                },
+                "انتخاب کنید",
+                new { @class = "form-control" })
+    </div>
+
+    <div>
+        <label asp-for="Level"></label>
+        <input asp-for="Level" />
+    </div>
+    <div>
+        <label asp-for="Description"></label>
+        <input asp-for="Description" />
+    </div>
+
+    <div>
+        <input type="submit" value="برنامه تمرینی جدید" />
+        <a asp-action="ListTrainingPlan">انصراف</a>
+    </div>
+</form>
